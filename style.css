@@ -1,0 +1,111 @@
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text-main: #1e293b;
+    --text-sub: #64748b;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text-main);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background Decoration */
+.glass-bg {
+    position: fixed; top: -10%; left: -10%;
+    width: 40%; height: 40%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+    z-index: -1;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Header Styling */
+.main-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    background: var(--primary); color: white;
+    padding: 12px; border-radius: 16px; margin-right: 15px;
+    box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+}
+
+.brand { display: flex; align-items: center; }
+.brand h1 { font-size: 1.5rem; font-weight: 800; }
+.gradient-text { background: linear-gradient(to right, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+.status-badge {
+    font-size: 0.75rem; color: var(--success); font-weight: 600;
+    display: flex; align-items: center; gap: 5px;
+}
+
+.dot { height: 6px; width: 6px; background: var(--success); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+
+/* Target Input */
+.target-control { background: white; padding: 10px 20px; border-radius: 20px; border: 1px solid #e2e8f0; text-align: center;}
+.target-control label { display: block; font-size: 0.7rem; font-weight: bold; color: var(--text-sub); text-transform: uppercase; }
+.target-control input { border: none; font-size: 1.2rem; font-weight: 800; width: 50px; outline: none; text-align: center; color: var(--primary); }
+
+/* Hero Stats Card */
+.hero-stats {
+    background: var(--card); padding: 30px; border-radius: 30px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.05);
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 40px; border: 1px solid rgba(255,255,255,0.8);
+}
+
+.hero-stats h2 { font-size: 3.5rem; font-weight: 800; letter-spacing: -2px; margin: 5px 0; }
+.sub-label { font-size: 0.8rem; font-weight: 600; color: var(--text-sub); text-transform: uppercase; }
+
+/* Subject Cards */
+.subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+.subject-card {
+    background: white; padding: 25px; border-radius: 24px;
+    transition: all 0.3s ease; border: 1px solid #f1f5f9;
+}
+.subject-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+.card-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+.subject-name { border: none; outline: none; font-size: 1.1rem; font-weight: 700; width: 80%; }
+
+.input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.input-group { background: #f8fafc; padding: 10px; border-radius: 15px; }
+.input-group label { display: block; font-size: 0.65rem; color: var(--text-sub); font-weight: 700; text-transform: uppercase; }
+.input-group input { background: transparent; border: none; width: 100%; font-size: 1rem; font-weight: 600; outline: none; }
+
+/* Result Badges */
+.badge {
+    padding: 12px; border-radius: 15px; text-align: center; font-size: 0.85rem; font-weight: 600;
+}
+.badge.safe { background: #ecfdf5; color: var(--success); }
+.badge.warning { background: #fef2f2; color: var(--danger); }
+
+/* Add Button */
+.fab-add {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    background: var(--primary); color: white; border: none;
+    padding: 15px 30px; border-radius: 50px; font-weight: 700;
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+    transition: all 0.3s;
+}
+.fab-add:hover { background: var(--primary-dark); padding: 15px 40px; }
+
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }

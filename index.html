@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Attendance Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <header class="main-header">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <div>
+                    <h1>Attendance <span class="gradient-text">Pro</span></h1>
+                    <p class="status-badge"><span class="dot"></span> Auto-sync Active</p>
+                </div>
+            </div>
+            <div class="target-control">
+                <label>Goal %</label>
+                <input type="number" id="targetPerc" value="75" oninput="calculateOverall()">
+            </div>
+        </header>
+
+        <section id="overallStats" class="hero-stats">
+            <div class="stats-info">
+                <span class="sub-label">Total Percentage</span>
+                <h2 id="overallValue">0%</h2>
+                <p id="overallMessage" class="status-text"></p>
+            </div>
+            <div class="progress-ring-container">
+                <div class="progress-bar-bg">
+                    <div id="mainProgress" class="progress-bar-fill"></div>
+                </div>
+            </div>
+        </section>
+
+        <div id="subjectsList" class="subjects-grid">
+            </div>
+
+        <button class="fab-add" onclick="addSubject()">
+            <i data-lucide="plus"></i>
+            <span>Add Subject</span>
+        </button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
